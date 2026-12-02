@@ -25,6 +25,7 @@ test("the two upstream failures and initial health gate have different traces", 
 });
 
 test("visits are written once per successful request, even when revisiting a step", () => {
+  assert.match(requestSteps("normal", "write")[0].command, /-d '' -i http:\/\/127\.0\.0\.1:18081\/visits/);
   let state = newTrace("normal", "write");
   for (let step = 0; step < 5; step += 1) state = move(state, 1);
   assert.equal(state.visits, 1);

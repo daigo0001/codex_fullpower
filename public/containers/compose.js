@@ -21,7 +21,7 @@
   function requestSteps(caseId, operation) {
     const write = operation === "write";
     const path = write ? "/visits" : "/";
-    const curl = `curl${write ? " -X POST" : ""} -i http://127.0.0.1:18081${path}`;
+    const curl = `curl${write ? " -d ''" : ""} -i http://127.0.0.1:18081${path}`;
     const start = frame("host", "ホストからリクエストを送る",
       `${write ? "POST" : "GET"} ${path} をホストの 127.0.0.1:18081 に送ります。そこから gateway の TCP ポート 80 へ届く設定です。`, curl);
     if (caseId === "pending") {

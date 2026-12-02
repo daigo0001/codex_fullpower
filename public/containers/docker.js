@@ -62,7 +62,7 @@
     health: { text: "GET /healthz", command: `curl -i ${host}/healthz`, path: "/healthz" },
     ready: { text: "GET /readyz", command: `curl -i ${host}/readyz`, path: "/readyz" },
     read: { text: "GET /visits", command: `curl -i ${host}/visits` },
-    write: { text: "POST /visits", command: `curl -i -X POST ${host}/visits` },
+    write: { text: "POST /visits", command: `curl -i -d '' ${host}/visits` },
   };
 
   function simulate(state, action, options = { port: "correct", mount: false }) {

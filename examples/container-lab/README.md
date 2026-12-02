@@ -13,9 +13,9 @@ docker run -d --name container-lab-api \
   -e LAB_ENABLE_VISITS=true \
   container-lab-api:1.0
 
-curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:18080/readyz
+curl --retry 10 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:18080/readyz
 curl -fsS http://127.0.0.1:18080/
-curl -fsS -X POST http://127.0.0.1:18080/visits
+curl -fsS -d '' http://127.0.0.1:18080/visits
 docker logs container-lab-api
 ```
 
@@ -37,8 +37,8 @@ docker run -d --name container-lab-api \
   -v container-lab-data:/data \
   container-lab-api:1.0
 
-curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:18080/readyz
-curl -fsS -X POST http://127.0.0.1:18080/visits
+curl --retry 10 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:18080/readyz
+curl -fsS -d '' http://127.0.0.1:18080/visits
 docker stop container-lab-api
 docker rm container-lab-api
 docker run -d --name container-lab-api \
@@ -46,7 +46,7 @@ docker run -d --name container-lab-api \
   -e LAB_ENABLE_VISITS=true \
   -v container-lab-data:/data \
   container-lab-api:1.0
-curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:18080/readyz
+curl --retry 10 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:18080/readyz
 curl -fsS http://127.0.0.1:18080/visits
 ```
 
@@ -57,13 +57,15 @@ curl -fsS http://127.0.0.1:18080/visits
 ```bash
 docker compose up -d --build --wait
 docker compose ps
-curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:18081/
-curl -fsS -X POST http://127.0.0.1:18081/visits
+curl --retry 10 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:18081/
+curl -fsS -d '' http://127.0.0.1:18081/visits
 docker compose exec api curl -fsS http://127.0.0.1:8080/readyz
 docker compose logs gateway api
 ```
 
 リクエストは `127.0.0.1:18081 → gateway:80 → api:8080` の順に届きます。Compose のデフォルトネットワークでは、NGINX からサービス名 `api` を使って API に接続できます。API の `8080` の公開範囲は Compose ネットワークです。ホストからは gateway の `18081` にアクセスします。
+
+`curl -d ''` は空のデータを持つ POST です。NGINX は API に HTTP/1.1 で転送します。
 
 `depends_on` の `service_healthy` は、Compose が起動するときに API のヘルスチェックを待ちます。起動後に API が落ちた場合は gateway のログと `docker compose ps` で確認できます。NGINX は Docker の内部 DNS を使ってバックエンドのアドレスを引き直します。
 
