@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15232f">
+  <meta name="description" content="ASP.NET Core アプリを題材に、Docker のビルドと起動、Compose の通信、Kubernetes の配備・更新・復旧を練習するラボ。">
+  <title>Container Lab | Codex Lab</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./docker.css">
+  <link rel="stylesheet" href="./compose.css">
+  <link rel="stylesheet" href="./kubernetes.css">
+  <script defer src="./app.js"></script>
+  <script defer src="./docker.js"></script>
+  <script defer src="./compose.js"></script>
+  <script defer src="./kubernetes.js"></script>
+  <script defer src="./sample-files.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="../" class="portal-link"><span class="portal-back" aria-hidden="true">←</span>Codex Lab</a>
+      <a href="#hands-on" class="header-action">手元で試す <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Container Lab</h1>
+        <p>ASP.NET Core をコンテナにして、Compose でつなぎ、Kubernetes で更新する。</p>
+        <div class="actions">
+          <a class="button primary" href="#docker">Docker を試す <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#kubernetes">Kubernetes へ</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="workbench" id="workbench">
+      <nav class="section-nav" aria-label="ラボの目次">
+        <a href="#docker" data-tab="docker"><strong>Docker</strong><span>ビルド・起動・永続化</span></a>
+        <a href="#compose" data-tab="compose"><strong>Compose</strong><span>サービス間の通信</span></a>
+        <a href="#kubernetes" data-tab="kubernetes"><strong>Kubernetes</strong><span>配備・更新・切り戻し</span></a>
+        <a href="#hands-on" data-tab="hands-on"><strong>手元で試す</strong><span>ソース・コマンド</span></a>
+      </nav>
+      <div class="content">
+        <section id="docker" class="panel" aria-labelledby="docker-title">
+          <h2 id="docker-title">イメージを作り、コンテナを動かす</h2>
+          <p>Dockerfile をビルドし、ポート公開とボリュームの設定が起動後の動きにどう効くかを試します。</p>
+          <div class="lesson" id="docker-workspace"></div>
+        </section>
+        <section id="compose" class="panel" aria-labelledby="compose-title">
+          <h2 id="compose-title">Compose でサービスをつなぐ</h2>
+          <p>ブラウザーから NGINX を経由し、Compose のネットワークを通って ASP.NET Core API に届くまでを追います。</p>
+          <div class="lesson" id="compose-workspace"></div>
+        </section>
+        <section id="kubernetes" class="panel" aria-labelledby="kube-title">
+          <h2 id="kube-title">Kubernetes で配備して更新する</h2>
+          <p>同じイメージを2つの Pod で動かし、Service の通信先と、更新中の Pod の状態を確かめます。</p>
+          <div class="lesson" id="kube-workspace"></div>
+        </section>
+        <section id="hands-on" class="panel" aria-labelledby="hands-on-title">
+          <h2 id="hands-on-title">手元で動かす</h2>
+          <p>ASP.NET Core のソース、Dockerfile、Compose、Kubernetes マニフェストをまとめてダウンロードできます。</p>
+          <div class="actions sample-actions">
+            <a class="button primary" href="./container-lab-sample.zip" download>サンプル一式を ZIP で保存 <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="instruction-grid">
+            <div class="lesson-card"><h3>Docker</h3><p>ZIP を展開して <code>container-lab/</code> で実行します。単体コンテナをホストの <code>18080</code> で確認できます。</p><pre>docker build -t container-lab-api:1.0 .
+docker run --rm -p 127.0.0.1:18080:8080 container-lab-api:1.0</pre></div>
+            <div class="lesson-card"><h3>Compose</h3><p>ゲートウェイの公開ポートは <code>18081</code>。API の名前解決と <code>/data</code> の保存も試せます。</p><pre>docker compose up --build -d --wait
+curl http://127.0.0.1:18081/</pre></div>
+            <div class="lesson-card"><h3>Kubernetes</h3><p>ZIP 内の README に沿って kind の検証クラスタを用意し、同じイメージを読み込んで配備します。</p><pre>kubectl --context kind-container-lab -n container-lab apply -f k8s.yaml
+kubectl --context kind-container-lab -n container-lab get deploy,pods,svc</pre></div>
+          </div>
+          <div id="sample-browser" class="sample-browser" hidden>
+            <div class="sample-toolbar">
+              <label for="sample-file">収録ファイル</label>
+              <select id="sample-file"></select>
+              <button class="button secondary" type="button" id="copy-sample">内容をコピー</button>
+            </div>
+            <p id="sample-status" role="status"></p>
+            <pre class="sample-preview" id="sample-preview" tabindex="0" aria-label="選択したファイルの中身"></pre>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer class="footer">
+      <a href="../releases/#graph">GitHub Release Lab の公開フロー</a>
+      <a href="../azure/">Azure Network Atlas の通信経路</a>
+      <span>画面内のシミュレーションはブラウザー内で動きます。</span>
+    </footer>
+  </main>
+</body>
+</html>

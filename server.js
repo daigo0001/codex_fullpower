@@ -20,6 +20,7 @@ const contentTypes = {
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
+  '.zip': 'application/zip',
 };
 
 function respond(response, method, status, body, contentType = 'text/plain; charset=utf-8') {

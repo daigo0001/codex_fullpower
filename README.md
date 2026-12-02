@@ -1,7 +1,8 @@
 # Codex Lab
 
-ポータルから、11個のブラウザーアプリを開けます。
+ポータルから、12個のブラウザーアプリを開けます。
 
+- **Container Lab** (`/containers/`) は、ASP.NET Core を題材に Docker のビルドと起動、Compose の通信、Kubernetes の配備と更新を練習できる教材です。
 - **GitHub Release Lab** (`/releases/`) は、Issue や PR からリリースと本番配備までを学び、緊急修正や切り戻しを演習できる教材です。
 - **Web開発 PL実践ラボ** (`/web-development-pl-lab/`) は、社内問い合わせ管理の案件で、要求整理、設計、WBS・見積・ガント、トラブル時の判断、リリースを練習できます。
 - **RDB Design Lab** (`/database/`) は、備品貸出を題材に、テーブル設計、制約、インデックス、同時更新を学べる教材です。
@@ -30,6 +31,13 @@ docker compose up --build
 2. **Actions → Deploy Codex Lab to GitHub Pages → Run workflow** から、`main` を選んで実行します。以降は `public/` の変更を `main` に push すると自動更新されます。
 
 公開先の URL は **Settings → Pages** で確認できます。このリポジトリの標準 URL は `https://daigo0001.github.io/codex_fullpower/` です。Docker 版と GitHub Pages 版では、お気に入りと観測ノートの保存領域が別になります。
+
+## Container Lab の使い方
+
+1. **Docker** でイメージを作り、ポートを設定して起動します。ボリュームに保存した記録がコンテナの作り直し後にどうなるか確認できます。
+2. **Compose** で、ホストから NGINX、サービス名、ASP.NET Core API への経路を追います。
+3. **Kubernetes** で、Deployment と Service の働き、ローリング更新中の Pod、readiness やイメージ取得が失敗した場合の切り戻しを試します。
+4. **手元で試す** から、ソースと手順をまとめた ZIP を保存できます。サンプルの更新後は `npm run build:container-lab-sample` で ZIP と表示用ファイルを再生成します。[サンプルの手順](examples/container-lab/README.md)
 
 ## GitHub Release Lab の使い方
 

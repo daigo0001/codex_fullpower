@@ -1,0 +1,236 @@
+.cl-compose {
+  display: grid;
+  gap: .95rem;
+  min-width: 0;
+}
+
+.cl-compose h3, .cl-compose p, .cl-compose figure { margin: 0; }
+.cl-compose p { line-height: 1.75; }
+
+.cl-compose-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+}
+
+.cl-compose-field {
+  display: grid;
+  gap: .35rem;
+  min-width: 0;
+  color: var(--muted);
+  font-size: .83rem;
+  font-weight: 650;
+}
+
+.cl-compose-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.65rem;
+  padding: .45rem .65rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.cl-compose-figure {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) auto minmax(0, 2.6fr);
+  gap: .6rem;
+  align-items: start;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: var(--surface);
+}
+
+.cl-compose-host, .cl-compose-network {
+  display: grid;
+  gap: .55rem;
+  padding: .65rem;
+  min-width: 0;
+}
+
+.cl-compose-host { grid-column: 1; }
+.cl-compose-network {
+  grid-column: 3;
+  border: 1px dashed var(--line);
+  border-radius: .75rem;
+}
+
+.cl-compose-zone-label {
+  font-size: .76rem;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.cl-compose-route {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(4.5rem, auto) minmax(0, 1.18fr);
+  gap: .4rem;
+  min-width: 0;
+}
+
+.cl-compose-node {
+  box-sizing: border-box;
+  display: grid;
+  gap: .14rem;
+  min-width: 0;
+  padding: .55rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: .62rem;
+  background: var(--panel);
+}
+
+.cl-compose-node[aria-current="step"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--panel) 94%, var(--accent));
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.cl-compose-node strong { font-size: .91rem; }
+.cl-compose-node code, .cl-compose-target code {
+  padding: 0;
+  color: var(--muted);
+  background: none;
+  font-size: .75rem;
+  overflow-wrap: anywhere;
+}
+
+.cl-compose-target { display: grid; gap: .35rem; text-align: center; }
+
+.cl-compose-route-note { color: #ffbca7; font-size: .7rem; }
+
+.cl-compose-figure:is([data-case="loopback"], [data-case="port"], [data-case="pending"]) .cl-compose-target .cl-compose-arrow {
+  display: none;
+}
+
+.cl-compose-figure[data-case="loopback"] [data-co-node="api"],
+.cl-compose-figure[data-case="pending"] [data-co-node="gateway"]:not([aria-current]) { opacity: .65; }
+
+.cl-compose-arrow {
+  display: block;
+  height: .5rem;
+  min-width: 1rem;
+  color: var(--accent);
+  background: currentColor;
+  clip-path: polygon(0 40%, calc(100% - .37rem) 40%, calc(100% - .37rem) 0, 100% 50%, calc(100% - .37rem) 100%, calc(100% - .37rem) 60%, 0 60%);
+}
+
+.cl-compose-figure > .cl-compose-arrow {
+  grid-column: 2;
+  margin-top: 3.7rem;
+  width: 1.55rem;
+}
+
+.cl-compose-volume {
+  grid-column: 3;
+  justify-self: end;
+  margin: .2rem .65rem 0 0;
+  position: relative;
+}
+
+.cl-compose-volume::before {
+  position: absolute;
+  bottom: 100%;
+  left: 49%;
+  width: 1px;
+  height: .8rem;
+  background: var(--line);
+  content: "";
+}
+
+.cl-compose-figure figcaption {
+  grid-column: 1 / -1;
+  padding: .1rem .15rem 0;
+  font-size: .77rem;
+}
+
+.cl-compose-step, .cl-compose-storage, .cl-compose-config {
+  display: grid;
+  gap: .6rem;
+  min-width: 0;
+}
+
+.cl-compose-step-top, .cl-compose-storage-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem;
+}
+
+.cl-compose-step-top { color: var(--muted); font-size: .8rem; }
+.cl-compose-step h3 + p { margin-top: .3rem; }
+
+.cl-compose-result, .cl-compose-counter {
+  padding: .16rem .55rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  font-size: .77rem;
+  font-weight: 670;
+}
+
+.cl-compose-result[data-level="success"] { color: var(--accent); border-color: var(--accent); }
+.cl-compose-result[data-level="error"] { color: #ffae98; border-color: #a85244; }
+
+.cl-compose pre {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: .65rem .8rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  overflow: auto;
+  font-size: .78rem;
+}
+
+.cl-compose pre code { color: inherit; background: none; padding: 0; }
+.cl-compose-buttons { display: flex; gap: .38rem; flex-wrap: wrap; }
+.cl-compose-buttons .button { min-height: 2.55rem; }
+.cl-compose-buttons .button:disabled { opacity: .52; cursor: default; }
+.cl-compose-config > .button { justify-self: start; }
+.cl-compose-volume-note { font-size: .85rem; }
+
+.cl-compose-references {
+  display: flex;
+  column-gap: 1rem;
+  row-gap: .2rem;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: .8rem;
+}
+
+.cl-compose-references a { color: inherit; }
+
+@media (max-width: 760px) {
+  .cl-compose-figure { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .cl-compose-host, .cl-compose-network, .cl-compose-figure > .cl-compose-arrow, .cl-compose-volume { grid-column: 1; }
+  .cl-compose-host { padding: 0; }
+  .cl-compose-figure > .cl-compose-arrow {
+    width: 1.35rem;
+    justify-self: center;
+    margin: .12rem 0;
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 440px) {
+  .cl-compose-controls { grid-template-columns: minmax(0, 1fr); }
+  .cl-compose-figure { padding: .75rem; }
+  .cl-compose-route { grid-template-columns: minmax(0, 1fr); }
+  .cl-compose-target { justify-items: center; gap: .52rem; margin: .13rem 0; }
+  .cl-compose-target .cl-compose-arrow { width: 1rem; transform: rotate(90deg); }
+  .cl-compose-volume { margin-right: 0; justify-self: stretch; }
+}

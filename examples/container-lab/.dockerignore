@@ -1,0 +1,8 @@
+bin/
+obj/
+.git/
+.container-lab-kubeconfig
+README.md
+compose.yaml
+nginx.conf
+k8s.yaml
