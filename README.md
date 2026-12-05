@@ -10,6 +10,7 @@
 - **Azure Network Atlas** (`/azure/`) は、Azure の VNet と通信経路を、構成図とシナリオで学べます。
 - **Dev Blueprint** (`/planning/`) は、Web アプリを企画からリリースまで進める実例と資料を読める作業スペースです。WBS の編集や設計資料の出力もできます。
 - **Crypto Lab** (`/crypto/`) は、暗号化・パスワードハッシュ・ZIP・署名を用途別に学べるページです。
+- **Auth Flow Lab** (`/auth/`) は、社内問い合わせ管理システムを題材に、Entra ID のログイン、MVC の Cookie、対象データごとの認可、API の 401・403 を学べます。
 - **MVC Flow** (`/mvc/`) は、ASP.NET Core MVC のミドルウェア、ルーティング、フィルター、アクションの処理順を可視化します。
 - **Flow Atlas** (`/network/`) は、DNS から HTTP 応答までの通信経路と順序を可視化します。
 - **Header Guard** (`/security/`) は、HTTP レスポンスヘッダーの防御設定を点検します。

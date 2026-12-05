@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10252e">
+  <meta name="description" content="社内問い合わせ管理システムで、Microsoft Entra ID のログインから ASP.NET Core MVC の認可判定までを学ぶブラウザー教材。">
+  <title>Auth Flow Lab | Codex Lab</title>
+  <link rel="icon" href="../assets/lab-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../"><img src="../assets/lab-mark.svg" width="33" height="33" alt=""> Codex <strong>Lab</strong></a>
+      <span>ASP.NET Core MVC <span aria-hidden="true">·</span> Microsoft Entra ID</span>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="context">社内問い合わせ管理システム</p>
+      <h1>Auth Flow Lab</h1>
+      <p>ログインで本人を確認し、問い合わせごとに「読めるか」「更新できるか」を判断する。架空の社員で一つずつ試せます。</p>
+    </div>
+    <nav class="section-nav" aria-label="演習メニュー">
+      <a href="#login">ログインの流れ</a>
+      <a href="#permissions">誰が何をできるか</a>
+      <a href="#troubleshooting">トラブルを調べる</a>
+      <a href="#implementation">ASP.NET Core 実装</a>
+    </nav>
+    <noscript><p>演習を操作するには JavaScript を有効にしてください。</p></noscript>
+
+    <section class="lab-section" id="login" aria-labelledby="login-title">
+      <div class="section-title">
+        <div><h2 id="login-title">ログインの流れ</h2><p>佐藤さんがログインして、自分の問い合わせを開くまで。</p></div>
+        <button class="primary" id="start-login" type="button">ログインを試す <span aria-hidden="true">→</span></button>
+      </div>
+      <div id="login-trace"></div>
+      <details class="reference">
+        <summary>OpenID Connect・OAuth・Cookie・トークンの役割</summary>
+        <dl class="glossary">
+          <div><dt>OpenID Connect</dt><dd>OAuth 2.0 に本人確認を加える仕組みです。MVC は <code>openid</code> を要求し、ID トークンでユーザーを確認します。</dd></div>
+          <div><dt>OAuth 2.0</dt><dd>クライアントが保護された API へのアクセス権を得るための仕組みです。この例ではコードの受け渡しと交換にも同じフローを使います。</dd></div>
+          <div><dt>ID トークン</dt><dd>MVC がサインイン時に受け取り、本人確認に使います。宛先は MVC のクライアント ID です。</dd></div>
+          <div><dt>セッション Cookie</dt><dd>MVC がログイン後に発行します。毎回の画面アクセスで MVC が読み、ユーザーを復元します。</dd></div>
+          <div><dt>アクセストークン</dt><dd>呼び出し元が対象 API に <code>Authorization: Bearer …</code> で渡します。API が自分宛てかを検証し、必要な権限を確認します。</dd></div>
+        </dl>
+      </details>
+    </section>
+
+    <section class="lab-section" id="permissions" aria-labelledby="permissions-title">
+      <div class="section-title">
+        <div><h2 id="permissions-title">誰が何をできるか</h2><p>ログイン済みの社員を切り替え、同じ対象に同じ操作を送ってみましょう。</p></div>
+      </div>
+      <div class="access-grid">
+        <div class="panel access-panel">
+          <div class="field-grid">
+            <label>ログイン中の社員
+              <select id="person">
+                <option value="applicant">申請者 · 佐藤 葵</option>
+                <option value="agent">窓口担当 · 高橋 蓮</option>
+                <option value="admin">管理者 · 伊藤 凛</option>
+              </select>
+            </label>
+            <label>対象の問い合わせ
+              <select id="ticket">
+                <option value="IT-1028">IT-1028 · 佐藤さんの問い合わせ</option>
+                <option value="IT-1031">IT-1031 · 別の社員の問い合わせ</option>
+              </select>
+            </label>
+          </div>
+          <dl class="claims">
+            <div><dt>アプリロール</dt><dd id="role"></dd></div>
+            <div><dt>所有者と一致</dt><dd id="owner"></dd></div>
+            <div><dt>担当者と一致</dt><dd id="assignee"></dd></div>
+          </dl>
+          <p class="fixture">比較用の対象データです。実際の一覧は閲覧できる案件に絞ります。</p>
+          <div class="screen">
+            <div class="screen-heading"><h3>画面に表示される操作</h3><span id="ticket-status"></span></div>
+            <div class="actions" id="screen-actions">
+              <button type="button" data-operation="read">詳細を開く</button>
+              <button type="button" data-operation="update">対応を開始</button>
+              <button type="button" data-operation="admin">管理者画面を開く</button>
+            </div>
+            <p id="no-actions" hidden>この社員に表示される操作はありません。</p>
+            <ul class="conditions" id="visibility"></ul>
+          </div>
+        </div>
+        <div class="panel access-panel">
+          <h3>サーバーの判定を試す</h3>
+          <p>画面に表示されない操作も、ここから模擬リクエストを送れます。</p>
+          <div class="request-controls">
+            <label>操作<select id="operation"></select></label>
+            <button type="button" class="primary" id="send">リクエストを送る</button>
+          </div>
+          <p class="request-preview"><code id="request"></code></p>
+          <div class="access-result" id="access-result" role="status" aria-atomic="true">
+            <span class="status" id="access-status"></span>
+            <h4 id="access-check"></h4>
+            <p id="access-reason">操作を実行すると、判定条件と応答が表示されます。</p>
+            <pre id="access-body" hidden></pre>
+          </div>
+          <button type="button" id="reset-tickets" class="quiet">問い合わせを初期状態に戻す</button>
+        </div>
+      </div>
+      <details class="reference">
+        <summary>ロール・所属・所有者・担当者のルール</summary>
+        <ul>
+          <li><strong>詳細</strong>　申請者は同じ組織の本人分、窓口担当と管理者は同じ組織の案件を閲覧できます。PL実践ラボと同じく、閲覧範囲外と存在しない ID はどちらも <code>404</code> です。</li>
+          <li><strong>対応開始</strong>　この演習では、同じ組織の管理者と、担当に割り当てられた窓口担当に許可します。操作が許可され、状態が「新規」なら「対応中」に変わります。</li>
+          <li><strong>管理者画面</strong>　<code>Admin</code> ロールが必要です。対象の問い合わせは使いません。</li>
+        </ul>
+        <p>ボタンの表示には同じ条件を使います。サーバーは操作のたびに、検証済みのクレームと現在の対象データから判定します。</p>
+      </details>
+    </section>
+
+    <section class="lab-section" id="troubleshooting" aria-labelledby="trouble-title">
+      <div class="section-title">
+        <div><h2 id="trouble-title">トラブルを調べる</h2><p>Web の Cookie 認証と API の Bearer 認証で、処理が止まる場所と応答を比べます。</p></div>
+        <label>シナリオ<select id="incident"></select></label>
+      </div>
+      <div id="incident-trace"></div>
+      <dl class="response-guide">
+        <div><dt>302 Found</dt><dd>Web の認証チャレンジ。ブラウザーをログイン先に送ります。</dd></div>
+        <div><dt>401 Unauthorized</dt><dd>API で有効な Bearer トークンを確認できません。</dd></div>
+        <div><dt>403 Forbidden</dt><dd>認証済みですが、操作に必要な権限がありません。</dd></div>
+      </dl>
+    </section>
+
+    <section class="lab-section" id="implementation" aria-labelledby="implementation-title">
+      <div class="section-title">
+        <div><h2 id="implementation-title">ASP.NET Core での実装</h2><p>図の「対応するコード」から、各段階を処理する設定やメソッドを確認できます。</p></div>
+      </div>
+      <div class="panel code-panel">
+        <div class="code-menu" id="code-menu" role="group" aria-label="コード例"></div>
+        <h3 id="code-title"></h3>
+        <p id="code-note"></p>
+        <pre class="code-block" tabindex="0" aria-labelledby="code-title"><code id="code-example"></code></pre>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <h2>参考資料・関連ラボ</h2>
+      <div class="reference-links">
+        <div>
+          <h3>Microsoft Entra ID</h3>
+          <ul>
+            <li><a href="https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow">OAuth 2.0 認可コードフロー</a></li>
+            <li><a href="https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-protocols-oidc">OpenID Connect</a></li>
+            <li><a href="https://learn.microsoft.com/ja-jp/entra/identity-platform/id-token-claims-reference">ID トークンのクレーム</a></li>
+            <li><a href="https://learn.microsoft.com/ja-jp/entra/identity-platform/access-token-claims-reference">アクセストークンのクレーム</a></li>
+            <li><a href="https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps">アプリロール</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>ASP.NET Core</h3>
+          <ul>
+            <li><a href="https://learn.microsoft.com/ja-jp/aspnet/core/security/authentication/configure-oidc-web-authentication?view=aspnetcore-10.0">OIDC による Web 認証</a></li>
+            <li><a href="https://learn.microsoft.com/ja-jp/aspnet/core/security/authentication/cookie?view=aspnetcore-10.0">Cookie 認証</a></li>
+            <li><a href="https://learn.microsoft.com/ja-jp/aspnet/core/fundamentals/middleware/?view=aspnetcore-10.0">ミドルウェアの順序</a></li>
+            <li><a href="https://learn.microsoft.com/ja-jp/aspnet/core/security/authentication/configure-jwt-bearer-authentication?view=aspnetcore-10.0">JWT Bearer 認証</a></li>
+            <li><a href="https://learn.microsoft.com/ja-jp/aspnet/core/security/authorization/policies?view=aspnetcore-10.0">ポリシーベースの認可</a></li>
+            <li><a href="https://learn.microsoft.com/ja-jp/aspnet/core/security/authorization/resource-based?view=aspnetcore-10.0">リソースベースの認可</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Codex Lab</h3>
+          <ul>
+            <li><a href="../mvc/">MVC Flow</a></li>
+            <li><a href="../web-development-pl-lab/">Web開発 PL実践ラボ</a></li>
+          </ul>
+        </div>
+      </div>
+      <p>演習はブラウザー内で完結します。Cookie、トークン、利用者はすべて架空です。</p>
+    </footer>
+  </main>
+
+  <template id="trace-template">
+    <div class="trace-grid">
+      <div class="panel track-panel">
+        <div class="track-heading"><h3>リクエストの経路</h3><span class="status" data-trace-status hidden></span></div>
+        <div class="diagram">
+          <div class="actors" aria-hidden="true"></div>
+          <div class="route" aria-hidden="true"><span class="signal"></span></div>
+          <p class="route-label" data-route-label></p>
+        </div>
+        <div class="playback" role="group" aria-label="ステップ操作">
+          <button type="button" data-prev>← 前へ</button>
+          <span data-position></span>
+          <button class="primary" type="button" data-next>次へ →</button>
+        </div>
+        <div class="steps" role="group" aria-label="ステップを選ぶ"></div>
+      </div>
+      <div class="panel trace-detail">
+        <div aria-live="polite" aria-atomic="true">
+          <h3 data-step-title></h3>
+          <p data-step-detail></p>
+          <pre data-step-wire></pre>
+        </div>
+        <a href="#implementation" data-code-link>対応するコードを見る <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </template>
+</body>
+</html>

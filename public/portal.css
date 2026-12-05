@@ -197,6 +197,14 @@ h1, h2, p { margin: 0; }
 
 .crypto-card .card-content { background: linear-gradient(110deg, #26221e, transparent 88%); }
 
+.auth-card {
+  --accent: #a0e7d5;
+  --accent-border: #42796f;
+  --accent-tint: #244741;
+}
+
+.auth-card:hover, .auth-card:focus-visible { background: #203531; }
+
 .mvc-card {
   --accent: #d9c0ff;
   --accent-border: #675187;
@@ -326,6 +334,15 @@ h1, h2, p { margin: 0; }
 .crypto-art::before {
   background-image: linear-gradient(105deg, #33251d91, #4a2d300c 66%), url("./assets/crypto-lab.webp");
   background-position: center 54%;
+}
+
+.auth-art { border-bottom-color: #38625c; background: #112a2e; }
+
+.auth-art::before {
+  background-image:
+    radial-gradient(ellipse at 74% 48%, #5bc8b154, transparent 64%),
+    repeating-linear-gradient(90deg, transparent 0 30px, #80d0bc24 31px 32px),
+    repeating-linear-gradient(0deg, transparent 0 30px, #80d0bc24 31px 32px);
 }
 
 .mvc-art {

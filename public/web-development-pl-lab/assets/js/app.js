@@ -314,7 +314,9 @@
   });
   state = loadState();
   tuneMenu();
-  if (location.protocol === "file:") document.querySelector("[data-portal-link]").hidden = true;
+  if (location.protocol === "file:") {
+    document.querySelectorAll("[data-portal-link], [data-site-link]").forEach(link => { link.hidden = true; });
+  }
   dataMenu.hidden = false;
   $("nav-progress").hidden = false;
   document.documentElement.classList.add("lab-ready");
