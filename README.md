@@ -6,6 +6,7 @@
 - **GitHub Release Lab** (`/releases/`) は、Issue や PR からリリースと本番配備までを学び、緊急修正や切り戻しを演習できる教材です。
 - **Web開発 PL実践ラボ** (`/web-development-pl-lab/`) は、社内問い合わせ管理の案件で、要求整理、設計、WBS・見積・ガント、トラブル時の判断、リリースを練習できます。
 - **RDB Design Lab** (`/database/`) は、備品貸出を題材に、テーブル設計、制約、インデックス、同時更新を学べる教材です。
+- **Error & Log Lab** (`/error-log/`) は、ASP.NET Core のエラー応答、照会 ID の相関、App Service・Entra ID・業務監査ログを使った大量閲覧の調査を練習できる教材です。
 - **Incident Lab** (`/incidents/`) は、Web アプリの障害を題材に、調査、対応、復旧確認を練習できる教材です。
 - **Azure Network Atlas** (`/azure/`) は、Azure の VNet と通信経路を、構成図とシナリオで学べます。
 - **Dev Blueprint** (`/planning/`) は、Web アプリを企画からリリースまで進める実例と資料を読める作業スペースです。WBS の編集や設計資料の出力もできます。

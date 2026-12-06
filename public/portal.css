@@ -170,6 +170,15 @@ h1, h2, p { margin: 0; }
 
 .incident-card .card-footer { border-color: #594045; }
 
+.error-log-card {
+  --accent: #c9c0ff;
+  --accent-border: #6d669a;
+  --accent-tint: #353154;
+  background: #222238;
+}
+
+.error-log-card:hover, .error-log-card:focus-visible { background: #2b2a44; }
+
 .azure-card {
   --accent: #a4dfff;
   --accent-border: #476d8a;
@@ -304,6 +313,16 @@ h1, h2, p { margin: 0; }
 .incident-art::before {
   background-image: linear-gradient(105deg, #39272e99, #5f35351a 70%), url("./assets/incident-lab.webp");
   background-position: center 53%;
+}
+
+.error-log-art { border-bottom-color: #504972; background: #1b2140; }
+
+.error-log-art::before {
+  background-image:
+    linear-gradient(90deg, #212640 5%, #21264050 50%, transparent),
+    repeating-linear-gradient(0deg, #a195dc5c 0 2px, transparent 2px 15px),
+    radial-gradient(ellipse at 80% 45%, #514986 0%, #242b47 62%);
+  background-position: center;
 }
 
 .azure-art {

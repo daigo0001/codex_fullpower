@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172235">
+  <meta name="description" content="ASP.NET Core のエラー処理と、Azure App Service・Entra ID のログを使った障害調査、セキュリティ調査を学ぶ静的教材。">
+  <title>Error &amp; Log Lab | Codex Lab</title>
+  <link rel="icon" href="../assets/lab-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="../"><img src="../assets/lab-mark.svg" width="32" height="32" alt=""> Codex <strong>Lab</strong></a>
+      <span>ASP.NET Core · Azure App Service</span>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <header class="intro">
+      <p class="context">社内問い合わせ管理システム</p>
+      <h1>Error &amp; Log Lab</h1>
+      <p>利用者に返すエラーを選び、運用ログから失敗の原因や不審なアクセスの影響範囲を調べます。</p>
+    </header>
+    <nav class="contents" aria-label="演習メニュー">
+      <a href="#errors">エラー応答を追う <span aria-hidden="true">↓</span></a>
+      <a href="#investigation">ログから調査する <span aria-hidden="true">↓</span></a>
+      <a href="#implementation">実装・クエリ例 <span aria-hidden="true">↓</span></a>
+    </nav>
+    <noscript><p class="notice">演習を操作するには JavaScript を有効にしてください。</p></noscript>
+
+    <section id="errors" class="lesson" aria-labelledby="errors-title">
+      <div class="section-heading">
+        <h2 id="errors-title">問い合わせ更新のエラーを追う</h2>
+        <p>同じ更新操作で、権限不足、競合、DB の例外が起きたときの違いを比べます。</p>
+      </div>
+      <div class="panel simulator">
+        <div class="scenario-bar">
+          <div>
+            <label for="error-scenario">更新時の状況</label>
+            <select id="error-scenario"></select>
+          </div>
+          <button class="primary" id="send-request" type="button">更新リクエストを送る</button>
+        </div>
+        <p id="scenario-note" class="help"></p>
+        <ol id="error-stages" class="stages" aria-label="更新処理の経路"></ol>
+        <div class="sim-grid">
+          <div class="step-panel">
+            <div class="step-description" aria-live="polite" aria-atomic="true">
+              <p class="step-count" id="step-position">実行待ち</p>
+              <h3 id="step-title">更新リクエストを送ってみましょう</h3>
+              <p id="step-detail" class="help">処理が通った場所と、応答が決まった理由をステップごとに確認できます。</p>
+            </div>
+            <div class="playback" role="group" aria-label="処理ステップ">
+              <button type="button" id="previous-step" disabled>← 前へ</button>
+              <button type="button" id="next-step" disabled>次へ →</button>
+            </div>
+          </div>
+          <div class="response-panel">
+            <div class="card-heading">
+              <h3>利用者に返る応答</h3>
+              <span class="http-status" id="response-status" hidden></span>
+            </div>
+            <div class="switches" id="response-options" role="group" aria-label="応答の表示形式">
+              <button type="button" data-format="mvc" aria-pressed="true">MVC 画面</button>
+              <button type="button" data-format="api" aria-pressed="false">API の JSON</button>
+            </div>
+            <pre id="response-body" aria-live="polite">最後のステップで応答が表示されます。</pre>
+          </div>
+        </div>
+      </div>
+
+      <section id="diagnostics" class="panel diagnostics" aria-labelledby="diagnostics-title" hidden>
+        <div class="section-heading">
+          <h3 id="diagnostics-title">運用ログで同じ処理を見つける</h3>
+          <p>照会 ID を検索し、リクエスト、業務上の判定、例外を対応づけます。</p>
+        </div>
+        <div class="log-filters">
+          <div>
+            <label for="trace-filter">照会 ID で絞る</label>
+            <input id="trace-filter" type="search" autocomplete="off" spellcheck="false" placeholder="空欄で全件">
+          </div>
+          <button id="search-trace" type="button">この応答の ID で絞る</button>
+        </div>
+        <p id="trace-count" class="count" role="status"></p>
+        <ul id="trace-logs" class="trace-logs" aria-label="運用ログ"></ul>
+      </section>
+    </section>
+
+    <section id="investigation" class="lesson" aria-labelledby="investigation-title">
+      <div class="section-heading case-heading">
+        <h2 id="investigation-title">深夜の大量閲覧を調査する</h2>
+        <p>営業時間外に問い合わせ詳細へのアクセスが急増しました。どのアカウントで、どの範囲のデータが返されたかを調べます。時刻は JST です。</p>
+      </div>
+      <div class="panel investigation">
+        <div class="traffic">
+          <h3>時間帯ごとの HTTP リクエスト</h3>
+          <p class="help">棒を選ぶと、その1分間に絞り込めます。</p>
+          <div id="traffic-bars" class="traffic-bars" role="group" aria-label="1分ごとのリクエスト件数（JST）"></div>
+        </div>
+        <h3>ログを照合する</h3>
+        <div class="switches source-switches" id="source-options" role="group" aria-label="ログの種類"></div>
+        <p class="source-note" id="source-note"></p>
+        <div class="log-filters">
+          <div>
+            <label for="event-filter">時刻・ID・結果で絞る</label>
+            <input id="event-filter" type="search" autocomplete="off" spellcheck="false" placeholder="例  02:、IT-、200">
+          </div>
+          <p id="event-count" class="count" role="status"></p>
+        </div>
+        <div class="event-workspace">
+          <div class="event-list">
+            <div class="event-table-wrap">
+              <table>
+                <caption class="sr-only">調査対象のログ</caption>
+                <thead><tr><th scope="col">時刻</th><th scope="col">イベント</th><th scope="col">結果</th></tr></thead>
+                <tbody id="event-rows"></tbody>
+              </table>
+            </div>
+            <div class="playback" role="group" aria-label="ログのページ送り">
+              <button type="button" id="previous-page">← 前へ</button>
+              <span id="event-page"></span>
+              <button type="button" id="next-page">次へ →</button>
+            </div>
+          </div>
+          <aside class="event-detail" id="event-detail" aria-labelledby="event-title">
+            <p class="step-count" id="event-source"></p>
+            <h4 id="event-title"></h4>
+            <p id="event-description" aria-live="polite"></p>
+            <dl id="event-fields"></dl>
+          </aside>
+        </div>
+        <p class="help correlation-note">同じアプリ内の処理は照会 ID でたどれます。Entra と業務監査の照合には、時刻とアカウント ID を使います。</p>
+      </div>
+
+      <form id="findings-form" class="panel findings">
+        <div class="section-heading">
+          <h3>調査メモを判定する</h3>
+          <p>ログで裏づけられた事実と、追加確認が必要な推測を判定します。</p>
+        </div>
+        <div id="findings-choices" class="findings-choices"></div>
+        <button type="submit" class="primary">判定を確認する</button>
+        <p id="findings-score" class="count" role="status"></p>
+      </form>
+    </section>
+
+    <section id="implementation" class="lesson" aria-labelledby="implementation-title">
+      <div class="section-heading">
+        <h2 id="implementation-title">ASP.NET Core と Azure の実装例</h2>
+        <p>エラー応答、照会 ID、監査イベントを記録し、Azure 側のログと照合する例です。</p>
+      </div>
+      <div class="panel code-panel">
+        <div class="switches" id="example-options" role="group" aria-label="コード例"></div>
+        <h3 id="example-title"></h3>
+        <p class="help" id="example-note"></p>
+        <pre tabindex="0" aria-labelledby="example-title"><code id="example-source"></code></pre>
+      </div>
+      <div class="recording-note">
+        <h3>業務監査に残す項目</h3>
+        <p>時刻・操作者 ID・問い合わせ ID・操作・結果を記録します。Cookie、認可コード、トークン、問い合わせ本文は記録対象から外します。App Service の診断設定や監査ログの保存先・閲覧権限は、調査が必要になる前に設定します。</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <h2>関連する教材</h2>
+        <ul>
+          <li><a href="../auth/">Auth Flow Lab</a></li>
+          <li><a href="../incidents/">Incident Lab</a></li>
+          <li><a href="../web-development-pl-lab/">Web開発 PL実践ラボ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Microsoft Learn</h2>
+        <ul id="references"></ul>
+      </div>
+      <p>ログ、アカウント、問い合わせはすべて架空です。演習はブラウザー内で完結します。</p>
+    </footer>
+  </main>
+</body>
+</html>
