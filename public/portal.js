@@ -10,3 +10,13 @@ function openLegacyTab() {
 
 window.addEventListener("hashchange", openLegacyTab);
 openLegacyTab();
+
+for (const group of document.querySelectorAll(".app-group")) {
+  const tray = group.querySelector(".group-icon-tray");
+  for (const icon of group.querySelectorAll(":scope > .app-grid .app-icon > svg")) {
+    const vial = document.createElement("span");
+    vial.className = "group-icon-vial";
+    vial.append(icon.cloneNode(true));
+    tray.append(vial);
+  }
+}

@@ -26,12 +26,15 @@ function icon(shape) {
 }
 
 function readCatalog(page) {
-  return [...page.querySelectorAll('.app-group > .app-grid > .app-card')].map(card => ({
-    title: card.querySelector('h2').textContent,
-    url: new URL(card.getAttribute('href'), portalUrl),
-    icon: card.querySelector('.app-icon svg').cloneNode(true),
-    topic: card.closest('.app-group').dataset.topic,
-  }));
+  return [...page.querySelectorAll('.app-group')].map(group => ({
+    title: group.querySelector('.group-title').textContent.trim(),
+    topic: group.dataset.topic,
+    apps: [...group.querySelectorAll('.app-grid > .app-card')].map(card => ({
+      title: card.querySelector('h2').textContent.trim(),
+      url: new URL(card.getAttribute('href'), portalUrl),
+      icon: card.querySelector('.app-icon svg').cloneNode(true),
+    })),
+  })).filter(group => group.apps.length);
 }
 
 const nav = element('nav', 'codex-lab-nav');
@@ -77,18 +80,30 @@ picker.append(sheet);
 
 let hasCatalog = false;
 let loading = false;
-function showCatalog(apps) {
+function showCatalog(groups) {
   const grid = element('div', 'codex-lab-picker-grid');
-  for (const app of apps) {
-    const link = element('a', 'codex-lab-picker-tile');
-    link.href = app.url.href;
-    link.dataset.topic = app.topic;
-    if (currentPath === pathKey(app.url)) link.setAttribute('aria-current', 'page');
-    const art = element('span', 'codex-lab-picker-icon');
-    art.setAttribute('aria-hidden', 'true');
-    art.append(app.icon);
-    link.append(art, element('span', 'codex-lab-picker-label', app.title));
-    grid.append(link);
+  for (const [index, group] of groups.entries()) {
+    const panel = element('section', 'codex-lab-picker-group');
+    const heading = element('h3', 'codex-lab-picker-group-title', group.title);
+    const tiles = element('div', 'codex-lab-picker-group-tiles');
+    heading.id = `codex-lab-picker-group-${index + 1}`;
+    panel.dataset.topic = group.topic;
+    panel.setAttribute('aria-labelledby', heading.id);
+
+    for (const app of group.apps) {
+      const link = element('a', 'codex-lab-picker-tile');
+      link.href = app.url.href;
+      link.dataset.topic = group.topic;
+      if (currentPath === pathKey(app.url)) link.setAttribute('aria-current', 'page');
+      const art = element('span', 'codex-lab-picker-icon');
+      art.setAttribute('aria-hidden', 'true');
+      art.append(app.icon);
+      link.append(art, element('span', 'codex-lab-picker-label', app.title));
+      tiles.append(link);
+    }
+
+    panel.append(heading, tiles);
+    grid.append(panel);
   }
   content.replaceChildren(grid);
   hasCatalog = true;
@@ -106,9 +121,9 @@ async function loadCatalog() {
     if (!response.ok) throw new Error('Portal response unavailable');
     const page = document.createElement('template');
     page.innerHTML = await response.text();
-    const apps = readCatalog(page.content);
-    if (!apps.length) throw new Error('Portal catalog unavailable');
-    showCatalog(apps);
+    const groups = readCatalog(page.content);
+    if (!groups.length) throw new Error('Portal catalog unavailable');
+    showCatalog(groups);
   } catch {
     status.textContent = 'ラボ一覧を読み込めませんでした。';
     retry.hidden = false;
@@ -117,8 +132,8 @@ async function loadCatalog() {
   }
 }
 
-const localApps = readCatalog(document);
-if (localApps.length) showCatalog(localApps);
+const localGroups = readCatalog(document);
+if (localGroups.length) showCatalog(localGroups);
 
 function closePicker() {
   picker.close();
