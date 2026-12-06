@@ -1,6 +1,6 @@
 # Codex Lab
 
-ポータルから、12個のブラウザーアプリを開けます。
+ポータルでテーマを開くと、関連するブラウザーアプリを選べます。
 
 - **Container Lab** (`/containers/`) は、ASP.NET Core を題材に Docker のビルドと起動、Compose の通信、Kubernetes の配備と更新を練習できる教材です。
 - **GitHub Release Lab** (`/releases/`) は、Issue や PR からリリースと本番配備までを学び、緊急修正や切り戻しを演習できる教材です。

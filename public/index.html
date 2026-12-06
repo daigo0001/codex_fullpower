@@ -25,304 +25,355 @@
     <section class="app-section" aria-labelledby="app-heading">
       <div class="intro">
         <h1 id="app-heading">アプリ一覧</h1>
-        <p>インストール不要。ブラウザーで開いてすぐに使えます。</p>
+        <p>テーマを開いて、使いたいラボやアプリを選べます。</p>
       </div>
 
-      <div class="app-grid">
-        <a class="app-card container-card" href="./containers/" aria-labelledby="container-title container-open">
-          <div class="card-art container-art">
-            <span class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4zM8 6v12m4-12v12m4-12v12M6 4h12M6 20h12"/></svg>
-            </span>
-          </div>
-          <div class="card-content">
-            <p class="category"><i aria-hidden="true"></i> コンテナ・配備</p>
-            <h2 id="container-title">Container Lab</h2>
-            <p class="description">ASP.NET Core を Docker でビルドし、Compose の通信と Kubernetes の更新・復旧を試せます。</p>
-            <div class="card-footer">
-              <span class="app-detail">Docker・Compose・Kubernetes</span>
-              <span class="open-label" id="container-open">アプリを開く
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
-        <a class="app-card release-card" href="./releases/" aria-labelledby="release-title release-open">
-          <div class="card-art release-art">
-            <span class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h8l9 9-6 6-11-11V6Z M12 14l2 2 3-3"/><circle cx="7.5" cy="9.5" r=".8" fill="currentColor"/></svg>
-            </span>
-          </div>
-          <div class="card-content">
-            <p class="category"><i aria-hidden="true"></i> リリース管理</p>
-            <h2 id="release-title">GitHub Release Lab</h2>
-            <p class="description">Issue と PR から本番までを追い、ブランチ戦略、公開判断、緊急修正と切り戻しを試せます。</p>
-            <div class="card-footer">
-              <span class="app-detail">公開の演習・Markdown 資料</span>
-              <span class="open-label" id="release-open">アプリを開く
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
-        <a class="app-card pl-card" href="./web-development-pl-lab/" aria-labelledby="pl-title pl-open">
-          <div class="card-art pl-art">
-            <span class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zm10 10h6v6h-6zM7 10v7h7m0-10h6v4m-6-4 3-3m-3 3 3 3"/></svg>
-            </span>
-          </div>
-          <div class="card-content">
-            <p class="category"><i aria-hidden="true"></i> プロジェクト運営</p>
-            <h2 id="pl-title">Web開発 PL実践ラボ</h2>
-            <p class="description">問い合わせ管理の案件を担当し、顧客への確認から設計・見積・計画変更・公開判断まで試せます。</p>
-            <div class="card-footer">
-              <span class="app-detail">WBS・ガント・トラブル演習</span>
-              <span class="open-label" id="pl-open">アプリを開く
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
-        <a class="app-card rdb-card" href="./database/" aria-labelledby="rdb-title rdb-open">
-          <div class="card-art rdb-art">
-            <span class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="12" cy="5.5" rx="7.5" ry="3"/>
-                <path d="M4.5 5.5v13c0 1.65 3.36 3 7.5 3s7.5-1.35 7.5-3v-13M4.5 12c0 1.65 3.36 3 7.5 3s7.5-1.35 7.5-3"/>
-              </svg>
-            </span>
-          </div>
-          <div class="card-content">
-            <p class="category"><i aria-hidden="true"></i> データベース設計</p>
-            <h2 id="rdb-title">RDB Design Lab</h2>
-            <p class="description">備品貸出を題材に、テーブルと制約の決め方を学び、インデックスや同時更新の挙動を比較できます。</p>
-            <div class="card-footer">
-              <span class="app-detail">PostgreSQL の実行計画</span>
-              <span class="open-label" id="rdb-open">アプリを開く
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
+      <div class="app-groups">
+        <details class="app-group">
+          <summary aria-labelledby="web-group-title" aria-describedby="web-group-apps">
+            <span class="group-title" id="web-group-title">Web アプリ開発</span>
+            <span class="group-apps" id="web-group-apps">MVC Flow · Auth Flow Lab · RDB Design Lab</span>
+          </summary>
+          <div class="app-grid">
+            <a class="app-card mvc-card" href="./mvc/" aria-labelledby="mvc-title mvc-open">
+              <div class="card-art mvc-art">
+                <span class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="card-content">
+                <p class="category"><i aria-hidden="true"></i> Web 開発</p>
+                <h2 id="mvc-title">MVC Flow</h2>
+                <p class="description">ASP.NET Core MVC のミドルウェア、ルーティング、フィルター、コントローラーを経て応答を返すまでを図で追えます。</p>
+                <div class="card-footer">
+                  <span class="app-detail">実行順のステップ再生</span>
+                  <span class="open-label" id="mvc-open">アプリを開く
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
 
-        <a class="app-card incident-card" href="./incidents/" aria-labelledby="incident-title incident-open">
-          <div class="card-art incident-art">
-            <span class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="14" rx="2"/>
-                <path d="M6 12h3l2-4 3 6 2-2h2m-9 9h6m-3-3v3"/>
-              </svg>
-            </span>
-          </div>
-          <div class="card-content">
-            <p class="category"><i aria-hidden="true"></i> 障害対応ラボ</p>
-            <h2 id="incident-title">Incident Lab</h2>
-            <p class="description">ログ・メトリクス・変更履歴から原因を絞り、対処と復旧確認までを模擬障害で練習できます。</p>
-            <div class="card-footer">
-              <span class="app-detail">復旧レポートを出力</span>
-              <span class="open-label" id="incident-open">アプリを開く
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
+            <a class="app-card auth-card" href="./auth/" aria-labelledby="auth-title auth-open">
+              <div class="card-art auth-art">
+                <span class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="card-content">
+                <p class="category"><i aria-hidden="true"></i> 認証・認可</p>
+                <h2 id="auth-title">Auth Flow Lab</h2>
+                <p class="description">Entra ID のログインを図で追い、問い合わせの閲覧・更新を誰に許可するか試せます。</p>
+                <div class="card-footer">
+                  <span class="app-detail">ログイン・権限判定・HTTP 応答</span>
+                  <span class="open-label" id="auth-open">アプリを開く
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
 
-        <a class="app-card error-log-card" href="./error-log/" aria-labelledby="error-log-title error-log-open">
-          <div class="card-art error-log-art">
-            <span class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M8 5h12M8 10h12M8 15h7M8 20h12M4 5h.01M4 10h.01M4 15h.01M4 20h.01"/>
-              </svg>
-            </span>
+            <a class="app-card rdb-card" href="./database/" aria-labelledby="rdb-title rdb-open">
+              <div class="card-art rdb-art">
+                <span class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5.5" rx="7.5" ry="3"/>
+                    <path d="M4.5 5.5v13c0 1.65 3.36 3 7.5 3s7.5-1.35 7.5-3v-13M4.5 12c0 1.65 3.36 3 7.5 3s7.5-1.35 7.5-3"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="card-content">
+                <p class="category"><i aria-hidden="true"></i> データベース設計</p>
+                <h2 id="rdb-title">RDB Design Lab</h2>
+                <p class="description">備品貸出を題材に、テーブルと制約の決め方を学び、インデックスや同時更新の挙動を比較できます。</p>
+                <div class="card-footer">
+                  <span class="app-detail">PostgreSQL の実行計画</span>
+                  <span class="open-label" id="rdb-open">アプリを開く
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
           </div>
-          <div class="card-content">
-            <p class="category"><i aria-hidden="true"></i> エラー処理・ログ調査</p>
-            <h2 id="error-log-title">Error &amp; Log Lab</h2>
-            <p class="description">問い合わせのエラー処理を追い、App Service、Entra ID、業務監査のログを照合して大量閲覧を調べます。</p>
-            <div class="card-footer">
-              <span class="app-detail">照会 ID・ログ照合・KQL</span>
-              <span class="open-label" id="error-log-open">アプリを開く
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
+        </details>
 
-        <a class="app-card azure-card" href="./azure/" aria-labelledby="azure-title azure-open">
-          <div class="card-art azure-art">
-            <span class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 15H6a3.5 3.5 0 0 1-.6-6.95 5.5 5.5 0 0 1 10.5-1.3 4.15 4.15 0 0 1 2.55 8.25H17M12 11v7m-4 2h8"/>
-                <circle cx="12" cy="11" r="1.1"/>
-              </svg>
-            </span>
-          </div>
-          <div class="card-content">
-            <p class="category"><i aria-hidden="true"></i> Azure ネットワーク</p>
-            <h2 id="azure-title">Azure Network Atlas</h2>
-            <p class="description">Azure の受信・送信、Private Endpoint、ハブ＆スポークの通信を図とステップで追えます。</p>
-            <div class="card-footer">
-              <span class="app-detail">VNet・サブネット・NSG・ルートを図解</span>
-              <span class="open-label" id="azure-open">アプリを開く
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
+        <details class="app-group">
+          <summary aria-labelledby="platform-group-title" aria-describedby="platform-group-apps">
+            <span class="group-title" id="platform-group-title">ネットワーク・実行基盤</span>
+            <span class="group-apps" id="platform-group-apps">Flow Atlas · Azure Network Atlas · Container Lab</span>
+          </summary>
+          <div class="app-grid">
+            <a class="app-card flow-card" href="./network/" aria-labelledby="flow-title flow-open">
+              <div class="card-art flow-art">
+                <span class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="2" width="6" height="5" rx="1"/>
+                    <rect x="2" y="17" width="6" height="5" rx="1"/>
+                    <rect x="16" y="17" width="6" height="5" rx="1"/>
+                    <path d="M12 7v5m-7 5v-5h14v5"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="card-content">
+                <p class="category"><i aria-hidden="true"></i> ネットワーク</p>
+                <h2 id="flow-title">Flow Atlas</h2>
+                <p class="description">DNS から HTTPS までを図と再生で追い、キャッシュや HTTP/3、DNS エラー時の違いを比較できます。</p>
+                <div class="card-footer">
+                  <span class="app-detail">通信の図解・タイムライン</span>
+                  <span class="open-label" id="flow-open">アプリを開く
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
 
-        <a class="app-card planning-card" href="./planning/" aria-labelledby="planning-title planning-open">
-          <div class="card-art planning-art">
-            <span class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="16" rx="2"/>
-                <path d="M3 9h18M9 9v11m4-7h4m-4 3h4"/>
-              </svg>
-            </span>
-          </div>
-          <div class="card-content">
-            <p class="category"><i aria-hidden="true"></i> 開発計画</p>
-            <h2 id="planning-title">Dev Blueprint</h2>
-            <p class="description">備品貸出アプリを例に、情報収集から設計・実装・リリースまでの手順と資料を学べます。</p>
-            <div class="card-footer">
-              <span class="app-detail">資料の記入例・WBS</span>
-              <span class="open-label" id="planning-open">アプリを開く
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
+            <a class="app-card azure-card" href="./azure/" aria-labelledby="azure-title azure-open">
+              <div class="card-art azure-art">
+                <span class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 15H6a3.5 3.5 0 0 1-.6-6.95 5.5 5.5 0 0 1 10.5-1.3 4.15 4.15 0 0 1 2.55 8.25H17M12 11v7m-4 2h8"/>
+                    <circle cx="12" cy="11" r="1.1"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="card-content">
+                <p class="category"><i aria-hidden="true"></i> Azure ネットワーク</p>
+                <h2 id="azure-title">Azure Network Atlas</h2>
+                <p class="description">Azure の受信・送信、Private Endpoint、ハブ＆スポークの通信を図とステップで追えます。</p>
+                <div class="card-footer">
+                  <span class="app-detail">VNet・サブネット・NSG・ルートを図解</span>
+                  <span class="open-label" id="azure-open">アプリを開く
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
 
-        <a class="app-card crypto-card" href="./crypto/" aria-labelledby="crypto-title crypto-open">
-          <div class="card-art crypto-art">
-            <span class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M15.5 13a5.5 5.5 0 1 0-5.17-3.64L3 16.69V21h4.31L9 19.31V17h2.31l2.05-2.05A5.47 5.47 0 0 0 15.5 13Z"/>
-                <path d="M17 7.5h.01"/>
-              </svg>
-            </span>
+            <a class="app-card container-card" href="./containers/" aria-labelledby="container-title container-open">
+              <div class="card-art container-art">
+                <span class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4zM8 6v12m4-12v12m4-12v12M6 4h12M6 20h12"/></svg>
+                </span>
+              </div>
+              <div class="card-content">
+                <p class="category"><i aria-hidden="true"></i> コンテナ・配備</p>
+                <h2 id="container-title">Container Lab</h2>
+                <p class="description">ASP.NET Core を Docker でビルドし、Compose の通信と Kubernetes の更新・復旧を試せます。</p>
+                <div class="card-footer">
+                  <span class="app-detail">Docker・Compose・Kubernetes</span>
+                  <span class="open-label" id="container-open">アプリを開く
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
           </div>
-          <div class="card-content">
-            <p class="category"><i aria-hidden="true"></i> 暗号技術</p>
-            <h2 id="crypto-title">Crypto Lab</h2>
-            <p class="description">パスワードハッシュ、共通鍵と公開鍵、ZIP の暗号化、電子署名を用途から学べます。</p>
-            <div class="card-footer">
-              <span class="app-detail">ハッシュ・暗号化のブラウザーデモ</span>
-              <span class="open-label" id="crypto-open">アプリを開く
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
+        </details>
 
-        <a class="app-card auth-card" href="./auth/" aria-labelledby="auth-title auth-open">
-          <div class="card-art auth-art">
-            <span class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>
-              </svg>
-            </span>
-          </div>
-          <div class="card-content">
-            <p class="category"><i aria-hidden="true"></i> 認証・認可</p>
-            <h2 id="auth-title">Auth Flow Lab</h2>
-            <p class="description">Entra ID のログインを図で追い、問い合わせの閲覧・更新を誰に許可するか試せます。</p>
-            <div class="card-footer">
-              <span class="app-detail">ログイン・権限判定・HTTP 応答</span>
-              <span class="open-label" id="auth-open">アプリを開く
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
+        <details class="app-group">
+          <summary aria-labelledby="security-group-title" aria-describedby="security-group-apps">
+            <span class="group-title" id="security-group-title">セキュリティ</span>
+            <span class="group-apps" id="security-group-apps">Header Guard · Crypto Lab</span>
+          </summary>
+          <div class="app-grid">
+            <a class="app-card guard-card" href="./security/" aria-labelledby="guard-title guard-open">
+              <div class="card-art guard-art">
+                <span class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s7-3.7 7-9.3V5l-7-3-7 3v7.7C5 18.3 12 22 12 22Z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="card-content">
+                <p class="category"><i aria-hidden="true"></i> Web セキュリティ</p>
+                <h2 id="guard-title">Header Guard</h2>
+                <p class="description">HTTP レスポンスヘッダーを貼り付けて、CSP や HSTS などの防御設定と見直し箇所を確認できます。</p>
+                <div class="card-footer">
+                  <span class="app-detail">入力はブラウザー内で処理</span>
+                  <span class="open-label" id="guard-open">アプリを開く
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
 
-        <a class="app-card mvc-card" href="./mvc/" aria-labelledby="mvc-title mvc-open">
-          <div class="card-art mvc-art">
-            <span class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>
-              </svg>
-            </span>
+            <a class="app-card crypto-card" href="./crypto/" aria-labelledby="crypto-title crypto-open">
+              <div class="card-art crypto-art">
+                <span class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15.5 13a5.5 5.5 0 1 0-5.17-3.64L3 16.69V21h4.31L9 19.31V17h2.31l2.05-2.05A5.47 5.47 0 0 0 15.5 13Z"/>
+                    <path d="M17 7.5h.01"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="card-content">
+                <p class="category"><i aria-hidden="true"></i> 暗号技術</p>
+                <h2 id="crypto-title">Crypto Lab</h2>
+                <p class="description">パスワードハッシュ、共通鍵と公開鍵、ZIP の暗号化、電子署名を用途から学べます。</p>
+                <div class="card-footer">
+                  <span class="app-detail">ハッシュ・暗号化のブラウザーデモ</span>
+                  <span class="open-label" id="crypto-open">アプリを開く
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
           </div>
-          <div class="card-content">
-            <p class="category"><i aria-hidden="true"></i> Web 開発</p>
-            <h2 id="mvc-title">MVC Flow</h2>
-            <p class="description">ASP.NET Core MVC のミドルウェア、ルーティング、フィルター、コントローラーを経て応答を返すまでを図で追えます。</p>
-            <div class="card-footer">
-              <span class="app-detail">実行順のステップ再生</span>
-              <span class="open-label" id="mvc-open">アプリを開く
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
+        </details>
 
-        <a class="app-card flow-card" href="./network/" aria-labelledby="flow-title flow-open">
-          <div class="card-art flow-art">
-            <span class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="2" width="6" height="5" rx="1"/>
-                <rect x="2" y="17" width="6" height="5" rx="1"/>
-                <rect x="16" y="17" width="6" height="5" rx="1"/>
-                <path d="M12 7v5m-7 5v-5h14v5"/>
-              </svg>
-            </span>
-          </div>
-          <div class="card-content">
-            <p class="category"><i aria-hidden="true"></i> ネットワーク</p>
-            <h2 id="flow-title">Flow Atlas</h2>
-            <p class="description">DNS から HTTPS までを図と再生で追い、キャッシュや HTTP/3、DNS エラー時の違いを比較できます。</p>
-            <div class="card-footer">
-              <span class="app-detail">通信の図解・タイムライン</span>
-              <span class="open-label" id="flow-open">アプリを開く
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
+        <details class="app-group">
+          <summary aria-labelledby="operations-group-title" aria-describedby="operations-group-apps">
+            <span class="group-title" id="operations-group-title">運用・障害対応</span>
+            <span class="group-apps" id="operations-group-apps">Error &amp; Log Lab · Incident Lab</span>
+          </summary>
+          <div class="app-grid">
+            <a class="app-card error-log-card" href="./error-log/" aria-labelledby="error-log-title error-log-open">
+              <div class="card-art error-log-art">
+                <span class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 5h12M8 10h12M8 15h7M8 20h12M4 5h.01M4 10h.01M4 15h.01M4 20h.01"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="card-content">
+                <p class="category"><i aria-hidden="true"></i> エラー処理・ログ調査</p>
+                <h2 id="error-log-title">Error &amp; Log Lab</h2>
+                <p class="description">問い合わせのエラー処理を追い、App Service、Entra ID、業務監査のログを照合して大量閲覧を調べます。</p>
+                <div class="card-footer">
+                  <span class="app-detail">照会 ID・ログ照合・KQL</span>
+                  <span class="open-label" id="error-log-open">アプリを開く
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
 
-        <a class="app-card guard-card" href="./security/" aria-labelledby="guard-title guard-open">
-          <div class="card-art guard-art">
-            <span class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s7-3.7 7-9.3V5l-7-3-7 3v7.7C5 18.3 12 22 12 22Z"/>
-                <path d="m9 12 2 2 4-4"/>
-              </svg>
-            </span>
+            <a class="app-card incident-card" href="./incidents/" aria-labelledby="incident-title incident-open">
+              <div class="card-art incident-art">
+                <span class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="14" rx="2"/>
+                    <path d="M6 12h3l2-4 3 6 2-2h2m-9 9h6m-3-3v3"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="card-content">
+                <p class="category"><i aria-hidden="true"></i> 障害対応ラボ</p>
+                <h2 id="incident-title">Incident Lab</h2>
+                <p class="description">ログ・メトリクス・変更履歴から原因を絞り、対処と復旧確認までを模擬障害で練習できます。</p>
+                <div class="card-footer">
+                  <span class="app-detail">復旧レポートを出力</span>
+                  <span class="open-label" id="incident-open">アプリを開く
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
           </div>
-          <div class="card-content">
-            <p class="category"><i aria-hidden="true"></i> Web セキュリティ</p>
-            <h2 id="guard-title">Header Guard</h2>
-            <p class="description">HTTP レスポンスヘッダーを貼り付けて、CSP や HSTS などの防御設定と見直し箇所を確認できます。</p>
-            <div class="card-footer">
-              <span class="app-detail">入力はブラウザー内で処理</span>
-              <span class="open-label" id="guard-open">アプリを開く
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
+        </details>
 
-        <a class="app-card yosora-card" href="./yosora/" aria-labelledby="yosora-title yosora-open">
-          <div class="card-art yosora-art">
-            <span class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10 2c.2 5.6 2.4 7.8 8 8-5.6.2-7.8 2.4-8 8-.2-5.6-2.4-7.8-8-8 5.6-.2 7.8-2.4 8-8Z"/>
-                <path d="M18.5 14c.1 2.8 1.2 3.9 4 4-2.8.1-3.9 1.2-4 4-.1-2.8-1.2-3.9-4-4 2.8-.1 3.9-1.2 4-4Z"/>
-              </svg>
-            </span>
+        <details class="app-group">
+          <summary aria-labelledby="delivery-group-title" aria-describedby="delivery-group-apps">
+            <span class="group-title" id="delivery-group-title">企画・進行・リリース</span>
+            <span class="group-apps" id="delivery-group-apps">Dev Blueprint · Web開発 PL実践ラボ · GitHub Release Lab</span>
+          </summary>
+          <div class="app-grid">
+            <a class="app-card planning-card" href="./planning/" aria-labelledby="planning-title planning-open">
+              <div class="card-art planning-art">
+                <span class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <path d="M3 9h18M9 9v11m4-7h4m-4 3h4"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="card-content">
+                <p class="category"><i aria-hidden="true"></i> 開発計画</p>
+                <h2 id="planning-title">Dev Blueprint</h2>
+                <p class="description">備品貸出アプリを例に、情報収集から設計・実装・リリースまでの手順と資料を学べます。</p>
+                <div class="card-footer">
+                  <span class="app-detail">資料の記入例・WBS</span>
+                  <span class="open-label" id="planning-open">アプリを開く
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <a class="app-card pl-card" href="./web-development-pl-lab/" aria-labelledby="pl-title pl-open">
+              <div class="card-art pl-art">
+                <span class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zm10 10h6v6h-6zM7 10v7h7m0-10h6v4m-6-4 3-3m-3 3 3 3"/></svg>
+                </span>
+              </div>
+              <div class="card-content">
+                <p class="category"><i aria-hidden="true"></i> プロジェクト運営</p>
+                <h2 id="pl-title">Web開発 PL実践ラボ</h2>
+                <p class="description">問い合わせ管理の案件を担当し、顧客への確認から設計・見積・計画変更・公開判断まで試せます。</p>
+                <div class="card-footer">
+                  <span class="app-detail">WBS・ガント・トラブル演習</span>
+                  <span class="open-label" id="pl-open">アプリを開く
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <a class="app-card release-card" href="./releases/" aria-labelledby="release-title release-open">
+              <div class="card-art release-art">
+                <span class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h8l9 9-6 6-11-11V6Z M12 14l2 2 3-3"/><circle cx="7.5" cy="9.5" r=".8" fill="currentColor"/></svg>
+                </span>
+              </div>
+              <div class="card-content">
+                <p class="category"><i aria-hidden="true"></i> リリース管理</p>
+                <h2 id="release-title">GitHub Release Lab</h2>
+                <p class="description">Issue と PR から本番までを追い、ブランチ戦略、公開判断、緊急修正と切り戻しを試せます。</p>
+                <div class="card-footer">
+                  <span class="app-detail">公開の演習・Markdown 資料</span>
+                  <span class="open-label" id="release-open">アプリを開く
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
           </div>
-          <div class="card-content">
-            <p class="category"><i aria-hidden="true"></i> 天体観測</p>
-            <h2 id="yosora-title">YOSORA</h2>
-            <p class="description">観測地と日時に合わせて星空を表示。天体の高度や観測しやすい時間帯を調べられます。</p>
-            <div class="card-footer">
-              <span class="app-detail">お気に入り・観測ノート</span>
-              <span class="open-label" id="yosora-open">アプリを開く
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
-              </span>
-            </div>
+        </details>
+
+        <details class="app-group">
+          <summary aria-labelledby="astronomy-group-title" aria-describedby="astronomy-group-apps">
+            <span class="group-title" id="astronomy-group-title">天体観測</span>
+            <span class="group-apps" id="astronomy-group-apps">YOSORA</span>
+          </summary>
+          <div class="app-grid">
+            <a class="app-card yosora-card" href="./yosora/" aria-labelledby="yosora-title yosora-open">
+              <div class="card-art yosora-art">
+                <span class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 2c.2 5.6 2.4 7.8 8 8-5.6.2-7.8 2.4-8 8-.2-5.6-2.4-7.8-8-8 5.6-.2 7.8-2.4 8-8Z"/>
+                    <path d="M18.5 14c.1 2.8 1.2 3.9 4 4-2.8.1-3.9 1.2-4 4-.1-2.8-1.2-3.9-4-4 2.8-.1 3.9-1.2 4-4Z"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="card-content">
+                <p class="category"><i aria-hidden="true"></i> 天体観測</p>
+                <h2 id="yosora-title">YOSORA</h2>
+                <p class="description">観測地と日時に合わせて星空を表示。天体の高度や観測しやすい時間帯を調べられます。</p>
+                <div class="card-footer">
+                  <span class="app-detail">お気に入り・観測ノート</span>
+                  <span class="open-label" id="yosora-open">アプリを開く
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
           </div>
-        </a>
+        </details>
       </div>
     </section>
   </main>
