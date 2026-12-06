@@ -111,7 +111,7 @@ select { max-width: 100%; width: 100%; border: 1px solid #adc6cb; border-radius:
 .code-menu { margin: 0 0 1rem; }
 .code-menu button { font-size: .82rem; }
 .code-menu button[aria-pressed="true"] { background: var(--light-teal); border-color: #2c8f81; color: #004e44; }
-.code-panel p { margin: .4rem 0 .7rem; font-size: .91rem; }
+.code-panel p { margin: .4rem 0 .7rem; font-size: .91rem; overflow-wrap: anywhere; }
 .code-block { white-space: pre; overflow: auto; max-height: 30rem; }
 .footer { margin-top: 45px; padding: 18px 0 32px; border-top: 1px solid var(--line); }
 .footer h2 { font-size: 1.28rem; }

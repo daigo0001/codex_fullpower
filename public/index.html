@@ -10,6 +10,8 @@
   <link rel="icon" href="./assets/lab-mark.svg" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="./portal.css">
   <script type="module" src="./portal.js"></script>
+  <link rel="stylesheet" href="./assets/lab-menu.css">
+  <script type="module" src="./assets/lab-menu.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -29,7 +31,7 @@
       </div>
 
       <div class="app-groups">
-        <details class="app-group">
+        <details class="app-group" data-topic="web">
           <summary aria-labelledby="web-group-title" aria-describedby="web-group-apps">
             <span class="group-title" id="web-group-title">Web アプリ開発</span>
             <span class="group-apps" id="web-group-apps">MVC Flow · Auth Flow Lab · RDB Design Lab</span>
@@ -101,7 +103,7 @@
           </div>
         </details>
 
-        <details class="app-group">
+        <details class="app-group" data-topic="platform">
           <summary aria-labelledby="platform-group-title" aria-describedby="platform-group-apps">
             <span class="group-title" id="platform-group-title">ネットワーク・実行基盤</span>
             <span class="group-apps" id="platform-group-apps">Flow Atlas · Azure Network Atlas · Container Lab</span>
@@ -174,7 +176,7 @@
           </div>
         </details>
 
-        <details class="app-group">
+        <details class="app-group" data-topic="security">
           <summary aria-labelledby="security-group-title" aria-describedby="security-group-apps">
             <span class="group-title" id="security-group-title">セキュリティ</span>
             <span class="group-apps" id="security-group-apps">Header Guard · Crypto Lab</span>
@@ -226,7 +228,7 @@
           </div>
         </details>
 
-        <details class="app-group">
+        <details class="app-group" data-topic="operations">
           <summary aria-labelledby="operations-group-title" aria-describedby="operations-group-apps">
             <span class="group-title" id="operations-group-title">運用・障害対応</span>
             <span class="group-apps" id="operations-group-apps">Error &amp; Log Lab · Incident Lab</span>
@@ -277,7 +279,7 @@
           </div>
         </details>
 
-        <details class="app-group">
+        <details class="app-group" data-topic="delivery">
           <summary aria-labelledby="delivery-group-title" aria-describedby="delivery-group-apps">
             <span class="group-title" id="delivery-group-title">企画・進行・リリース</span>
             <span class="group-apps" id="delivery-group-apps">Dev Blueprint · Web開発 PL実践ラボ · GitHub Release Lab</span>
@@ -345,7 +347,7 @@
           </div>
         </details>
 
-        <details class="app-group">
+        <details class="app-group" data-topic="astronomy">
           <summary aria-labelledby="astronomy-group-title" aria-describedby="astronomy-group-apps">
             <span class="group-title" id="astronomy-group-title">天体観測</span>
             <span class="group-apps" id="astronomy-group-apps">YOSORA</span>

@@ -19,6 +19,7 @@ runInNewContext(await read("assets/js/curriculum.js"), curriculum);
 await writeFile(new URL("data/learning-content.json", root), JSON.stringify(curriculum.PLLab.curriculum, null, 2) + "\n");
 
 let page = await read("index.html");
+page = page.replace(/^  <(?:link|script) [^\n]* data-site-only>(?:<\/script>)?\n/gmu, "");
 page = page.replace(/^\s*<a[^\n]+ data-offline-download>[^\n]+<\/a>\n/mu, "\n");
 page = await replaceAssets(page, /<link rel="icon" href="(\.\/assets\/images\/[\w.-]+\.svg)" type="image\/svg\+xml">/gu,
   (_, source) => `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,${Buffer.from(source).toString("base64")}">`);
