@@ -1,6 +1,9 @@
 import { indexQueries, indexSetup } from "./index-data.js";
+import { indexBenchmark } from "./index-benchmarks.js";
 
 const formatter = new Intl.NumberFormat("ja");
+const timeFormatter = new Intl.NumberFormat("ja", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const percentFormatter = new Intl.NumberFormat("ja", { maximumFractionDigits: 1 });
 const planTerms = [
   ["Seq Scan", "テーブルを順に走査し、条件に一致する行を選びます。多くの行を読むクエリでは合理的なことがあります。"],
   ["Index Scan", "インデックスの順序や条件で行を探し、必要に応じてテーブル本体から列を取り出します。"],
@@ -20,6 +23,32 @@ function make(doc, tag, className, content) {
 function totalBlocks(variant) {
   const buffers = variant.buffers;
   return buffers ? buffers.hit + buffers.read : null;
+}
+
+function timeLabel(value) {
+  return `${timeFormatter.format(value)} ms`;
+}
+
+function benchmarkRow(doc, variant, result, maxMedian, role) {
+  const row = make(doc, "div", "iw-benchmark-row");
+  row.dataset.benchmarkRole = role;
+  const title = make(doc, "div", "iw-benchmark-label", variant.label);
+  const track = make(doc, "div", "iw-benchmark-track");
+  track.setAttribute("aria-hidden", "true");
+  const bar = make(doc, "span", "iw-benchmark-bar");
+  bar.style.width = `${result.medianMs / maxMedian * 100}%`;
+  track.append(bar);
+  const values = make(doc, "dl", "iw-benchmark-values");
+  for (const [label, className, value] of [
+    ["中央値", "iw-benchmark-median", result.medianMs],
+    ["p95", "iw-benchmark-p95", result.p95Ms],
+  ]) {
+    const metric = make(doc, "div");
+    metric.append(make(doc, "dt", "", label), make(doc, "dd", className, timeLabel(value)));
+    values.append(metric);
+  }
+  row.append(title, track, values);
+  return row;
 }
 
 function addCode(doc, target, label, value) {
@@ -108,6 +137,17 @@ export function mountIndexWorkbench(container) {
   controls.append(queryArea, variantLabel);
 
   const goal = make(doc, "p", "iw-goal");
+  const benchmark = make(doc, "section", "iw-benchmark");
+  const benchmarkHeader = make(doc, "div", "iw-benchmark-header");
+  const benchmarkDelta = make(doc, "p", "iw-benchmark-delta");
+  benchmarkDelta.setAttribute("role", "status");
+  benchmarkHeader.append(make(doc, "h3", "", "実測の実行時間"), benchmarkDelta);
+  const benchmarkRows = make(doc, "div", "iw-benchmark-rows");
+  const [benchmarkVersion] = indexBenchmark.version.split(" ", 1);
+  const benchmarkNote = make(doc, "p", "iw-benchmark-note",
+    `PostgreSQL ${benchmarkVersion} · 貸出${formatter.format(indexSetup.rows)}件 · 各条件を計${indexBenchmark.sampleCount}回計測。棒は中央値、p95 は95%の実行が収まる時間です。`);
+  benchmark.append(benchmarkHeader, benchmarkRows, benchmarkNote);
+
   const snippets = make(doc, "div", "iw-snippets");
   const sqlBox = make(doc, "div", "iw-code-box");
   const sqlHeading = make(doc, "div", "iw-code-heading");
@@ -150,6 +190,10 @@ export function mountIndexWorkbench(container) {
   setup.append(make(doc, "summary", "", "この比較の条件"));
   const setupContent = make(doc, "div", "iw-setup");
   setupContent.append(make(doc, "p", "", indexSetup.description), make(doc, "p", "", indexSetup.source));
+  setupContent.append(
+    make(doc, "p", "", `実測の環境は PostgreSQL ${indexBenchmark.version} · ${indexBenchmark.platform} です。`),
+    make(doc, "p", "", `候補の計測順を交互にして${indexBenchmark.roundCount}巡し、各条件の計測前に${indexBenchmark.warmupCount}回ずつウォームアップしました。実行時間は、単独で動かしたクエリの PostgreSQL 内の実行フェーズを測っています。データ量、CPU、キャッシュ、同時負荷によって値は変わります。`),
+  );
   if (indexSetup.notes.length) {
     const list = make(doc, "ul");
     for (const note of indexSetup.notes) list.append(make(doc, "li", "", note));
@@ -157,7 +201,7 @@ export function mountIndexWorkbench(container) {
   }
   setup.append(setupContent);
 
-  container.replaceChildren(title, intro, controls, goal, snippets, copyStatus, planHeading, plans, planBlocks, insights, glossary, setup);
+  container.replaceChildren(title, intro, controls, goal, benchmark, snippets, copyStatus, planHeading, plans, planBlocks, insights, glossary, setup);
 
   const buttons = new Map();
   let query = indexQueries[0];
@@ -169,6 +213,20 @@ export function mountIndexWorkbench(container) {
     ddl.firstElementChild.textContent = variant.ddl || "追加のインデックス定義はありません。";
     copyDdl.disabled = !variant.ddl;
     copyStatus.textContent = "";
+    const results = indexBenchmark.results[query.id];
+    const baselineTime = results[baseline.id];
+    const candidateTime = results[variant.id];
+    const maxMedian = Math.max(baselineTime.medianMs, candidateTime.medianMs);
+    benchmarkRows.replaceChildren(
+      benchmarkRow(doc, baseline, baselineTime, maxMedian, "before"),
+      benchmarkRow(doc, variant, candidateTime, maxMedian, "after"),
+    );
+    const difference = candidateTime.medianMs - baselineTime.medianMs;
+    const percent = percentFormatter.format(Math.abs(difference) / baselineTime.medianMs * 100);
+    benchmarkDelta.textContent = difference === 0 ? "中央値は同じ測定値"
+      : `中央値 ${timeLabel(Math.abs(difference))} ${difference < 0 ? `短縮（${percent}% 減）` : `増加（${percent}% 増）`}`;
+    benchmarkDelta.dataset.direction = difference < 0 ? "faster" : difference > 0 ? "slower" : "same";
+
     plans.replaceChildren(makePlan(doc, "before", baseline), makePlan(doc, "after", variant));
     const before = totalBlocks(baseline);
     const after = totalBlocks(variant);

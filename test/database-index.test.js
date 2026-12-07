@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { indexQueries, indexSetup } from "../public/database/index-data.js";
+import { indexBenchmark } from "../public/database/index-benchmarks.js";
 
 function findQuery(id) {
   return indexQueries.find((query) => query.id === id);
@@ -29,6 +30,23 @@ test("all plans have observed output rows and execution buffers drawn from their
       assert.ok(parsed);
       assert.deepEqual(buffers, { hit: Number(parsed[1] ?? 0), read: Number(parsed[2] ?? 0) });
       assert.equal(rows, variants[0].rows);
+    }
+  }
+});
+
+test("the measured timings cover every query and candidate the index workbench can display", () => {
+  assert.match(indexBenchmark.version, /^17\./);
+  assert.ok(indexBenchmark.warmupCount >= 5);
+  assert.ok(indexBenchmark.roundCount >= 2);
+  assert.ok(indexBenchmark.sampleCount >= 41);
+  assert.deepEqual(Object.keys(indexBenchmark.results).sort(), indexQueries.map(query => query.id).sort());
+
+  for (const { id, variants } of indexQueries) {
+    const measured = indexBenchmark.results[id];
+    assert.deepEqual(Object.keys(measured).sort(), variants.map(variant => variant.id).sort());
+    for (const { medianMs, p95Ms } of Object.values(measured)) {
+      assert.ok(Number.isFinite(medianMs) && medianMs > 0);
+      assert.ok(Number.isFinite(p95Ms) && p95Ms >= medianMs);
     }
   }
 });

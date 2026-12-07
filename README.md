@@ -59,13 +59,15 @@ docker compose up --build
 ## RDB Design Lab の使い方
 
 1. **設計の考え方** と **テーブルと制約** で、備品貸出の業務ルール、主な検索、テーブルの関係を結びつけます。
-2. **インデックスを試す** で、用途に合わせてクエリと候補のインデックスを選択します。PostgreSQL で架空の貸出データを使って取得した実行計画を比較できます。
+2. **インデックスを試す** で、用途に合わせてクエリと候補のインデックスを選択します。架空の貸出データで取得した PostgreSQL の実行計画と、DB 内での実行時間の中央値・p95 を比較できます。
 3. **同時更新を試す** で、2人の貸出操作を一手ずつ追い、部分ユニークインデックスが重複をどう防ぐか確認します。
 4. **AI とスキーマ変更** で、既存データとマイグレーションの確認、権限、AI の提案と確定記録を分ける設計を学べます。
 
-ブラウザーだけで利用できます。実行計画はサンプルの計測結果で、実際の選択はデータ分布や PostgreSQL の設定によって変わります。
+ブラウザーだけで利用できます。計画や時間はデータ分布、実行環境、PostgreSQL の設定によって変わります。
 
-計測を再現する場合は、検証用の PostgreSQL 17 データベースに `test/fixtures/database-index-demo.sql` を読み込みます。同じセッションで `jit = off`、`max_parallel_workers_per_gather = 0` を設定し、画面の候補インデックスを一つずつ作成して、選んだ SQL に `EXPLAIN (ANALYZE, BUFFERS, TIMING OFF, SUMMARY OFF)` を付けて実行します。
+実行時間の計測値は、Docker を起動した環境で `node scripts/measure-database-index.mjs` を実行すると再生成できます。検証用の PostgreSQL コンテナに架空データを読み込み、各条件をウォームアップしてから `EXPLAIN (ANALYZE, TIMING OFF, SUMMARY ON, FORMAT JSON)` の `Execution Time` を集計します。
+
+実行計画を個別に確認する場合は、検証用の PostgreSQL 17 データベースに `test/fixtures/database-index-demo.sql` を読み込みます。同じセッションで `jit = off`、`max_parallel_workers_per_gather = 0` を設定し、画面の候補インデックスを一つずつ作成して、選んだ SQL に `EXPLAIN (ANALYZE, BUFFERS, TIMING OFF, SUMMARY OFF)` を付けて実行します。
 
 ## Incident Lab の使い方
 
