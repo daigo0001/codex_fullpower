@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141522">
+  <meta name="description" content="Chrome DevTools で CSS、通信、JavaScript、保存データ、描画の重さ、モバイル表示を調べる実践ラボ。">
+  <title>Browser DevTools Lab — Codex Lab</title>
+  <link rel="icon" href="../assets/lab-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="../assets/lab-menu.css">
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="../assets/lab-menu.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="home-link" href="../"><img src="../assets/lab-mark.svg" width="28" height="28" alt=""> Codex Lab</a>
+      <span class="shortcut"><kbd>F12</kbd> / <kbd>⌘</kbd><kbd>⌥</kbd><kbd>I</kbd> で DevTools を開く</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <header class="intro">
+      <h1>Browser DevTools <span>Lab</span></h1>
+      <p>Chrome でページを調べる、6つの実験。実験を選んで、操作手順に沿ってサンプルを調べよう。</p>
+    </header>
+
+    <div class="workbench">
+      <nav class="experiment-nav" aria-label="実験">
+        <h2>実験を選ぶ</h2>
+        <a href="#elements" aria-current="location"><span class="nav-icon" aria-hidden="true">&lt;/&gt;</span><span><strong>Elements</strong><small>CSS をその場で編集</small></span></a>
+        <a href="#network"><span class="nav-icon" aria-hidden="true">⇄</span><span><strong>Network</strong><small>成功・失敗の通信を読む</small></span></a>
+        <a href="#sources"><span class="nav-icon" aria-hidden="true">&gt;_</span><span><strong>Console / Sources</strong><small>計算ミスの原因を追う</small></span></a>
+        <a href="#application"><span class="nav-icon" aria-hidden="true">▤</span><span><strong>Application</strong><small>ブラウザー内の保存を見る</small></span></a>
+        <a href="#performance"><span class="nav-icon" aria-hidden="true">⌁</span><span><strong>Performance</strong><small>遅い処理を特定する</small></span></a>
+        <a href="#device"><span class="nav-icon" aria-hidden="true">▯</span><span><strong>Device Mode</strong><small>狭い画面で表示を直す</small></span></a>
+      </nav>
+
+      <div class="experiments">
+        <div class="experiment" data-experiment="elements">
+          <section class="bench" aria-labelledby="elements-title">
+            <header class="bench-header"><small>Elements</small><h2 id="elements-title">カードの色を変えよう</h2></header>
+            <div class="stage paint-stage">
+              <article id="sample-card" class="sample-card">
+                <span class="sample-label"><i></i> 色のサンプル</span>
+                <h3>観測ノート</h3>
+                <p>カードの枠、マーカー、見出しは同じ CSS 変数を参照しています。</p>
+              </article>
+            </div>
+            <footer class="bench-footer"><code>#sample-card</code> を検証</footer>
+          </section>
+          <section class="guide" aria-labelledby="elements-guide">
+            <h3 id="elements-guide">操作手順</h3>
+            <ol>
+              <li>サンプルを右クリックして <strong>検証</strong> を選ぶ。Elements のツリーで <code>&lt;article id="sample-card"&gt;</code> を選ぶ。</li>
+              <li><strong>Styles</strong> の <code>.sample-card</code> で <code>--sample-accent</code> を <code>#5ee8ae</code> に変える。</li>
+              <li><strong>Computed</strong> で <code>border-top-color</code> を探し、計算後の色を確認する。</li>
+            </ol>
+            <div class="expected"><h4>観察ポイント</h4><p>枠、見出し、マーカーが一緒に緑に変わります。この Styles 編集はページを再読み込みすると元に戻ります。</p></div>
+          </section>
+        </div>
+
+        <div class="experiment" data-experiment="network" hidden>
+          <section class="bench" aria-labelledby="network-title">
+            <header class="bench-header"><small>Network</small><h2 id="network-title">同じ操作で、違う応答</h2></header>
+            <div class="stage action-stage">
+              <p>観測予報の取得先を変えて、レスポンスを比べます。</p>
+              <div class="buttons">
+                <button type="button" data-request="forecast.json">予報を取得</button>
+                <button type="button" class="secondary" data-request="missing-forecast.json">存在しない予報を取得</button>
+              </div>
+              <pre id="network-result" class="output" role="status">リクエスト待機中</pre>
+            </div>
+            <footer class="bench-footer"><code>GET</code> <code>data/…</code></footer>
+          </section>
+          <section class="guide" aria-labelledby="network-guide">
+            <h3 id="network-guide">操作手順</h3>
+            <ol>
+              <li><strong>Network</strong> を開き、<strong>Fetch/XHR</strong> と <strong>Disable cache</strong> を選ぶ。両方の取得ボタンを順に押す。</li>
+              <li>各行の <strong>Headers</strong>、<strong>Response</strong>、<strong>Timing</strong> を開き、ステータス・本文・所要時間を比べる。</li>
+              <li>速度設定を <strong>Offline</strong> にしてもう一度取得し、確認後に <strong>No throttling</strong> に戻す。</li>
+            </ol>
+            <div class="expected"><h4>観察ポイント</h4><p>200 では予報の JSON が返り、404 では未取得のリソースをサーバーが報告します。Offline では HTTP ステータスを受け取れません。</p></div>
+          </section>
+        </div>
+
+        <div class="experiment" data-experiment="sources" hidden>
+          <section class="bench" aria-labelledby="sources-title">
+            <header class="bench-header"><small>Console / Sources</small><h2 id="sources-title">割引で値段が上がる？</h2></header>
+            <div class="stage action-stage">
+              <dl class="metrics">
+                <div><dt>元の価格</dt><dd>¥1,200</dd></div>
+                <div><dt>割引率</dt><dd>20%</dd></div>
+                <div><dt>期待値</dt><dd>¥960</dd></div>
+              </dl>
+              <div class="buttons"><button type="button" id="calculate">割引後の価格を計算</button></div>
+              <pre id="price-result" class="output" role="status">計算待機中</pre>
+            </div>
+            <footer class="bench-footer"><code>app.js</code> <code>calculatePrice()</code></footer>
+          </section>
+          <section class="guide" aria-labelledby="sources-guide">
+            <h3 id="sources-guide">操作手順</h3>
+            <ol>
+              <li><strong>Console</strong> を開いて計算ボタンを押す。<code>console.table()</code> が出力した元の価格・割引額・結果を比べる。</li>
+              <li><strong>Sources</strong> で <code>devtools/app.js</code> を開く。<code>calculatePrice</code> の <code>return unitPrice + discount;</code> の行番号をクリックしてブレークポイントを置く。</li>
+              <li>もう一度計算し、<strong>Scope → Local</strong> で <code>discount</code> を見る。確認後はブレークポイントを外して実行を再開する。</li>
+            </ol>
+            <div class="expected"><h4>観察ポイント</h4><p>割引額は 240。元の価格から引くべきところで足しているため、1,440 円が表示されます。</p></div>
+          </section>
+        </div>
+
+        <div class="experiment" data-experiment="application" hidden>
+          <section class="bench" aria-labelledby="application-title">
+            <header class="bench-header"><small>Application</small><h2 id="application-title">再読み込みしても残る設定</h2></header>
+            <div class="stage action-stage">
+              <label class="field" for="density"><span>観測ノートの表示密度</span>
+                <select id="density">
+                  <option value="comfortable">ゆったり</option>
+                  <option value="compact">コンパクト</option>
+                </select>
+              </label>
+              <ul class="observation-list" id="observation-list">
+                <li><span>木星</span><time datetime="19:30">19:30</time></li>
+                <li><span>月</span><time datetime="20:10">20:10</time></li>
+                <li><span>すばる</span><time datetime="21:00">21:00</time></li>
+              </ul>
+              <div class="buttons"><button type="button" class="secondary" id="clear-density">保存設定をリセット</button></div>
+              <p id="storage-result" class="status-text" role="status"></p>
+            </div>
+            <footer class="bench-footer"><code>localStorage</code> <code>devtools-lab:density</code></footer>
+          </section>
+          <section class="guide" aria-labelledby="application-guide">
+            <h3 id="application-guide">操作手順</h3>
+            <ol>
+              <li>「コンパクト」を選ぶ。<strong>Application → Local storage</strong> でこのページのオリジンを開く。</li>
+              <li><code>devtools-lab:density</code> の値が <code>compact</code> と表示されることを確認する。</li>
+              <li>値をダブルクリックして <code>comfortable</code> に編集し、Enter で確定。ページを再読み込みして行間を見る。</li>
+            </ol>
+            <div class="expected"><h4>観察ポイント</h4><p>2つの値で行間が変わります。「保存設定をリセット」でこの設定のキーを削除できます。</p></div>
+          </section>
+        </div>
+
+        <div class="experiment" data-experiment="performance" hidden>
+          <section class="bench" aria-labelledby="performance-title">
+            <header class="bench-header"><small>Performance</small><h2 id="performance-title">反応が遅いクリックを測る</h2></header>
+            <div class="stage action-stage">
+              <p>2つのボタンで同じ集計結果を表示します。処理量を変えてメインスレッドの記録を比べます。</p>
+              <div class="buttons">
+                <button type="button" id="run-slow">重い処理を実行</button>
+                <button type="button" class="secondary" id="run-fast">軽い処理を実行</button>
+              </div>
+              <pre id="performance-result" class="output" role="status">計測待機中</pre>
+            </div>
+            <footer class="bench-footer"><code>User Timing</code> <code>lab:slow</code> / <code>lab:fast</code></footer>
+          </section>
+          <section class="guide" aria-labelledby="performance-guide">
+            <h3 id="performance-guide">操作手順</h3>
+            <ol>
+              <li><strong>Performance</strong> で記録を開始し、重い処理、軽い処理の順にボタンを押す。</li>
+              <li>記録を停止して、<strong>Timings</strong> の <code>lab:slow</code> と <code>lab:fast</code> を探す。</li>
+              <li><strong>Main</strong> トラックで重い処理に対応するタスクを選び、持続時間と呼ばれた関数を確認する。</li>
+            </ol>
+            <div class="expected"><h4>観察ポイント</h4><p>集計を繰り返す時間は、重い処理で約 160 ms、軽い処理で約 12 ms です。50 ms を超えるタスクは長いタスクとして確認できます。</p></div>
+          </section>
+        </div>
+
+        <div class="experiment" data-experiment="device" hidden>
+          <section class="bench" aria-labelledby="device-title">
+            <header class="bench-header"><small>Device Mode</small><h2 id="device-title">狭い画面で下見する</h2></header>
+            <div class="stage device-stage">
+              <p>幅 <output id="viewport-width">–</output> CSS px</p>
+              <div class="device-frame" tabindex="0" role="region" aria-label="観測予定のプレビュー">
+                <article class="width-sample">
+                  <h3>今夜の観測予定</h3>
+                  <div><span>月の入り</span><strong>22:18</strong></div>
+                  <div><span>木星の南中</span><strong>23:42</strong></div>
+                </article>
+              </div>
+            </div>
+            <footer class="bench-footer"><code>.width-sample</code> <code>min-width</code></footer>
+          </section>
+          <section class="guide" aria-labelledby="device-guide">
+            <h3 id="device-guide">操作手順</h3>
+            <ol>
+              <li>DevTools 左上の端末アイコンで <strong>Toggle device toolbar</strong> をオンにする。</li>
+              <li><strong>Responsive</strong> で幅を 375 px にする。観測予定カードの右端が枠からはみ出していないかを見る。</li>
+              <li><strong>Elements → Styles</strong> で <code>.width-sample</code> の <code>min-width: 440px</code> をオフにする。</li>
+            </ol>
+            <div class="expected"><h4>観察ポイント</h4><p>固定の最小幅を外すと、375 px でも時刻が枠内に収まります。ページ上の幅表示はエミュレーションに合わせて変わります。</p></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

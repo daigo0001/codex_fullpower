@@ -434,6 +434,22 @@ h1, h2, p { margin: 0; }
   background-position: center 53%;
 }
 
+.devtools-card {
+  --accent: #d2c5ff;
+  --accent-border: #716497;
+  --accent-tint: #30294a;
+}
+
+.devtools-art {
+  border-color: #594d7d;
+  background: radial-gradient(ellipse at 76% 32%, #504173, transparent 65%), #231f37;
+}
+
+.devtools-art::before {
+  background-image: radial-gradient(#8075a2 1px, transparent 1px);
+  background-size: 17px 17px;
+}
+
 .incident-art {
   border-color: #64464b;
   background: #2f2530;
